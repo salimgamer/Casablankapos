@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CASABLANKA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loadingScreen" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: sans-serif; color: #fff;">
+  <div class="spinner"></div>
+  <h2 style="margin-top: 20px; font-weight: 300; letter-spacing: 1px;">Connecting to Server...</h2>
+  <p style="color: #000000; font-size: 0.9em;">Loading..</p>
+</div>
+
+<div class="order-creator">
+  <div class="sidebar-header">
+    <span>🌯 CASABLANCA GYROS</span>
+    <button class="btn-history" onclick="openHistoryModal()">📊</button>
+  </div>
+
+  <div class="scrollable-input-area">
+    <div id="categoryContainer">
+      <button class="master-btn" onclick="toggleSubMenu('handheldMenu')">🌯 HANDHELDS <span>▼</span></button>
+      <div id="handheldMenu" class="sub-menu">
+        <button class="item-btn" onclick="openCustomizer('Gyros')">Gyros</button>
+        <button class="item-btn" onclick="openCustomizer('Durum')">Durum</button>
+        <button class="item-btn" onclick="openCustomizer('Falafel')">Falafel</button>
+        <button class="item-btn" onclick="openCustomizer('Falafel Durum')">F. Durum</button>
+        <button class="item-btn" onclick="addSimpleItem('Fries')">Fries</button>
+      </div>
+
+      <button class="master-btn" onclick="toggleSubMenu('platesMenu')">🍽️ PLATES <span>▼</span></button>
+      <div id="platesMenu" class="sub-menu">
+        <button class="item-btn" onclick="openCustomizer('Box')">Box</button>
+        <button class="item-btn" onclick="openCustomizer('Med Plate Gyros')">Med Gyros Pl.</button>
+        <button class="item-btn" onclick="openCustomizer('Lrg Plate Gyros')">Lrg Gyros Pl.</button>
+        <button class="item-btn" onclick="openCustomizer('Med Plate Falafel')">Med Falafel Pl.</button>
+        <button class="item-btn" onclick="openCustomizer('Lrg Plate Falafel')">Lrg Falafel Pl.</button>
+      </div>
+
+      <button class="master-btn" onclick="toggleSubMenu('dessertMenu')">🍰 DESSERTS <span>▼</span></button>
+      <div id="dessertMenu" class="sub-menu">
+        <button class="item-btn" onclick="addSimpleItem('Baklava')">Baklava</button>
+        <button class="item-btn" onclick="addSimpleItem('Baklava Pistatio')">Baklava Pistatio</button>
+        <button class="item-btn" onclick="addSimpleItem('Marlinka')">Marlinka</button>
+      </div>
+
+      <button class="master-btn" onclick="toggleSubMenu('drinksMenu')">🥤 DRINKS <span>▼</span></button>
+      <div id="drinksMenu" class="sub-menu">
+        <button class="item-btn" onclick="addSimpleItem('0.5L Drink')">0.5L</button>
+        <button class="item-btn" onclick="addSimpleItem('0.75L Drink')">0.75L</button>
+        <button class="item-btn" onclick="addSimpleItem('Toma')">Toma</button>
+      </div>
+
+      <button class="master-btn" onclick="toggleSubMenu('otherMenu')">📦 OTHER <span>▼</span></button>
+      <div id="otherMenu" class="sub-menu">
+        <button class="item-btn" onclick="addSimpleItem('Pita')">Pita</button>
+        <button class="item-btn" onclick="addSimpleItem('Dolma')">Dolma</button>
+        <button class="item-btn" onclick="addSimpleItem('Falafel (Side)')">Falafel (S)</button>
+      </div>
+    </div>
+
+    <div id="itemCustomizer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+        <strong id="customizingName">Item</strong>
+        <button onclick="closeCustomizer()" style="color:red; background:none; border:none; font-size:1.2em;">✕</button>
+      </div>
+      <div id="meatModeBtn" class="meat-mode-toggle" onclick="toggleOnlyMeatMode()">🥩 ONLY MEAT MODE</div>
+      <div class="options-list" id="toppingOptions">
+        <label class="opt-checkbox"><input type="checkbox" value="Salad" checked> Salad</label>
+        <label class="opt-checkbox"><input type="checkbox" value="Paradicsom" checked> Paradicsom</label>
+        <label class="opt-checkbox"><input type="checkbox" value="Caposta" checked> Caposta</label>
+        <label class="opt-checkbox"><input type="checkbox" value="Hajma" checked> Hajma</label>
+        <label class="opt-checkbox"><input type="checkbox" value="Yoghurt sauce" checked> Yoghurt</label>
+        <label class="opt-checkbox"><input type="checkbox" value="Spicy sauce"> Spicy</label>
+        <label class="opt-checkbox premium-row" id="extraMeatOpt"><input type="checkbox" value="Extra Meat" data-price="500"> ⭐ EXTRA</label>
+        <label class="opt-checkbox premium-row"><input type="checkbox" value="Sajt" data-price="300"> ⭐ SAJT</label>
+        <label class="opt-checkbox premium-row"><input type="checkbox" value="Casablanka" data-price="400"> ⭐ CASA</label>
+      </div>
+      <button class="btn-send" style="background:var(--accent); margin-top:15px; padding:12px;" onclick="confirmItem()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="order-checkout">
+  <div class="sidebar-header">
+    <span>🛒 CURRENT ORDER</span>
+  </div>
+
+  <div class="scrollable-input-area">
+    <button id="studentBtn" class="btn-student" onclick="toggleStudentDiscount()">🎓 STUDENT (10%)</button>
+    <ul id="cartList" style="list-style:none; padding:0; margin:0;"></ul>
+  </div>
+
+  <div class="sidebar-footer">
+    <div id="discountDiff" class="discount-info"></div>
+    <div class="total-display" id="cartTotal" style="margin-bottom: 8px;">Total: 0 Ft</div>
+    <button class="btn-send" onclick="sendToKitchen()">SEND ➔</button>
+    <div class="history-legend-note" style="margin-top: 18px; padding-top: 12px; border-top: 1px dashed #ccc; text-align: center; font-family: sans-serif; font-size: 0.82em; color: #555; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-weight: 500;">
+      <span>🥩 Only Meat</span>
+      <span>🍖 Extra Meat</span>
+      <span>🧀 Sajt</span>
+      <span>👑 Casablanca</span>
+    </div>
+  </div>
+</div>
+
+<div class="kitchen-view" id="kitchenDisplay"></div>
+
+<div id="historyModal" class="history-overlay" style="display: none;">
+  <div class="history-modal-content">
+    <div id="historyLockScreen" style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 20px 0;">
+      <h2 class="history-title" style="margin-bottom: 6px;">🔒 Manager Area</h2>
+      <p style="color: var(--primary); font-size: 0.88em; margin-bottom: 22px; font-weight: 700; opacity: 0.8;">Enter system password to unlock history</p>
+      <input type="password" id="historyPasswordInput" placeholder="••••••••" onkeydown="if(event.key === 'Enter') checkHistoryPassword()" style="width: 100%; max-width: 260px; padding: 12px 16px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 14px; background: rgba(255, 255, 255, 0.5); color: var(--primary); font-weight: bold; font-size: 1.2em; text-align: center; margin-bottom: 24px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.04); outline: none;">
+      <div style="display: flex; gap: 12px; width: 100%; max-width: 260px;">
+        <button onclick="closeHistoryModal()" class="btn-history-close" style="flex: 1; margin: 0 !important; padding: 10px !important;">Cancel</button>
+        <button onclick="checkHistoryPassword()" class="btn-history-load" style="flex: 1; margin: 0 !important; padding: 10px !important; background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%) !important; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);">Unlock</button>
+      </div>
+    </div>
+
+    <div id="historyDataView" style="display: none; flex-direction: column; flex: 1; min-height: 0;">
+      <h2 class="history-title">Sales History 🕐</h2>
+      <div class="history-filter-area">
+        <input type="date" id="historyStartDate">
+        <span style="color: black; font-weight: bold;">to</span>
+        <input type="date" id="historyEndDate">
+        <button onclick="loadFilteredSales()" class="btn-history-load">LOAD DATA</button>
+      </div>
+      <div id="historyInlineLoading" class="history-inline-loading" style="display: none;">
+        <div class="history-spinner"></div>
+        <p style="color: #333; font-weight: bold; margin: 0;">Loading data...</p>
+      </div>
+      <div class="history-table-container">
+        <table class="history-table">
+          <thead>
+          <tr>
+            <th>Date</th>
+            <th>N#</th>
+            <th>Items</th> <th>Amount</th>
+          </tr>
+          </thead>
+          <tbody id="historyTableBody">
+          </tbody>
+        </table>
+      </div>
+      <div id="historyTotalAmount" class="history-total-summary">
+        Total Amount: 0 Ft
+      </div>
+      <button onclick="closeHistoryModal()" class="btn-history-close">Close</button>
+      <div class="history-legend-note" style="margin-top: 18px; padding-top: 12px; border-top: 1px dashed #ccc; text-align: center; font-family: sans-serif; font-size: 0.82em; color: #555; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; font-weight: 500;">
+        <span>🥩 Only Meat</span>
+        <span>🍖 Extra Meat</span>
+        <span>🧀 Sajt</span>
+        <span>👑 Casablanca</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
